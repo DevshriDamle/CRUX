@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crux-backend"
+version = "1.0.0"
+description = "CRUX — Problem-first collaboration platform API"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "python-multipart==0.0.20",
+
+    # Database
+    "sqlalchemy==2.0.36",
+    "asyncpg==0.30.0",
+    "alembic==1.14.0",
+    "pgvector==0.3.6",
+
+    # Auth
+    "python-jose[cryptography]==3.3.0",
+    "passlib==1.7.4",
+    "bcrypt==4.2.1",
+    "httpx==0.28.1",          # Google OAuth
+
+    # Validation
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.0",
+    "email-validator==2.2.0",
+
+    # Background jobs
+    "apscheduler==3.11.0",
+
+    # File storage
+    "boto3==1.35.90",
+
+    # Email / templating
+    "jinja2==3.1.5",
+
+    # Utils
+    "python-slugify==8.0.4",
+    "aiofiles==24.1.0",
+    "Pillow==11.1.0",
+]
+
+[project.optional-dependencies]
+# Semantic embeddings via sentence-transformers (pulls in torch, ~2 GB).
+# Without this extra CRUX falls back to a deterministic hashing encoder, so the
+# matching engine still works end-to-end — just with weaker semantics.
+ai = [
+    "sentence-transformers==3.3.1",
+    "numpy>=1.26,<3",
+]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "aiosqlite==0.20.0",
+    "ruff==0.8.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

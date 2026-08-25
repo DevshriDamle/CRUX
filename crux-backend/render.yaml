@@ -1,0 +1,119 @@
+# CRUX — Render blueprint (free tier).
+#
+#   1. Create a free Postgres at https://neon.tech (it ships pgvector).
+#   2. In Render: New → Blueprint → connect this repo.
+#   3. Paste the Neon connection string into DATABASE_URL when prompted.
+#
+# Why Neon rather than Render's own Postgres: Render's free database is deleted
+# after 30 days. Neon's free project has no expiry and already has the pgvector
+# extension CRUX's matching engine needs.
+#
+# The schema is created on first boot by RUN_MIGRATIONS_ON_START — Render's free
+# instance type has no pre-deploy hook, so the entrypoint does it instead.
+#
+# Free-tier trade-off: the service sleeps after 15 minutes of inactivity, so the
+# first request afterwards takes roughly 50 seconds while the container wakes.
+
+services:
+  - type: web
+    name: crux-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./crux-backend/Dockerfile
+    dockerContext: ./crux-backend
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+
+      # ── Database ──────────────────────────────────────────────
+      # Paste the Neon connection string. `?sslmode=require` and
+      # `channel_binding` are normalised for asyncpg automatically.
+      - key: DATABASE_URL
+        sync: false
+      # Use Neon's pooled endpoint? Its host contains `-pooler.`, which is
+      # detected automatically. Set true only for a pooler that hint misses.
+      - key: DATABASE_POOLED
+        value: "false"
+      # Alembic owns the schema in production; never let the ORM create tables.
+      - key: AUTO_CREATE_TABLES
+        value: "false"
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      # Flip to "true" for one deploy to load the demo dataset, then back to
+      # "false". It is idempotent, so leaving it on is harmless but wasteful.
+      - key: SEED_ON_START
+        value: "false"
+      # 512MB / 0.1 CPU on the free plan — one worker is the right shape.
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: DATABASE_POOL_SIZE
+        value: "5"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "5"
+
+      # ── Origins ───────────────────────────────────────────────
+      # Set all three to your Vercel URL / this service's hostname once the
+      # first deploy has given you the domains.
+      - key: ALLOWED_ORIGINS
+        sync: false          # e.g. https://crux.vercel.app
+      - key: ALLOWED_HOSTS
+        sync: false          # e.g. crux-api.onrender.com
+      - key: FRONTEND_URL
+        sync: false          # e.g. https://crux.vercel.app
+
+      - key: ENABLE_DOCS
+        value: "false"
+      # true needs the [ai] extra (~3GB of torch) — far past the free plan.
+      - key: ENABLE_SEMANTIC_EMBEDDINGS
+        value: "false"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+
+      # ── File storage ──────────────────────────────────────────
+      # Render's free plan has no persistent disk: uploads live in the
+      # container and are lost on every restart. Fine for a demo. For durable
+      # uploads set STORAGE_PROVIDER=s3 and fill in the credentials below
+      # (Cloudflare R2 has a free tier and is S3-compatible — set
+      # AWS_ENDPOINT_URL to your R2 endpoint).
+      - key: STORAGE_PROVIDER
+        value: local
+      - key: LOCAL_UPLOAD_DIR
+        value: /app/uploads
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET_NAME
+        sync: false
+      - key: AWS_REGION
+        sync: false
+
+      # ── Email (optional) ──────────────────────────────────────
+      # Leave SMTP_HOST blank and verification / reset mails are written to the
+      # log instead of sent. Login does not require a verified address.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: FROM_EMAIL
+        sync: false
+
+      # ── Google OAuth (optional) ───────────────────────────────
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+
+      - key: ADMIN_EMAILS
+        sync: false

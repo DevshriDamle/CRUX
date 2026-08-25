@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUX — Entity Relationship Diagram</title>
+<style>
+  :root {
+    --primary: #0B6E88;
+    --secondary: #0D2B52;
+    --accent: #FF6B57;
+    --bg: #F8FAFC;
+    --line: rgba(13,43,82,.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--secondary);
+    font: 15px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  header.page {
+    background: var(--secondary);
+    color: #fff;
+    padding: 32px 40px;
+  }
+  header.page h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
+  header.page p { margin: 0; opacity: .7; font-size: 14px; }
+  .stats { display: flex; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 22px; }
+  .stat span { font-size: 12px; opacity: .6; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 { font-size: 18px; margin: 40px 0 14px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5A6C80; }
+  .legend-item i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .diagram {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    overflow: auto;
+  }
+  .diagram pre { margin: 0; }
+  .group-heading {
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+    font-size: 16px;
+    margin: 34px 0 12px;
+  }
+  .group-heading .count { font-size: 12px; font-weight: 400; color: #5A6C80; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card header {
+    color: #fff;
+    padding: 9px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .card table { width: 100%; border-collapse: collapse; }
+  .card td { padding: 5px 14px; border-bottom: 1px solid rgba(13,43,82,.05); vertical-align: top; }
+  .card tr:last-child td { border-bottom: 0; }
+  td.col { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  td.type { font-size: 11px; color: #5A6C80; white-space: nowrap; }
+  td.flags { text-align: right; }
+  .flag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 3px;
+    white-space: nowrap;
+  }
+  .flag.pk { background: #E6F4F8; color: var(--primary); }
+  .flag.fk { background: #EEEDFE; color: #534AB7; }
+  .flag.uq { background: #FAEEDA; color: #BA7517; }
+  .flag.nn { background: #F1F4F8; color: #5A6C80; }
+  footer { padding: 24px 40px; color: #5A6C80; font-size: 12px; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+</style>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#E6F4F8",
+      primaryBorderColor: "#0B6E88",
+      primaryTextColor: "#0D2B52",
+      lineColor: "#5A6C80",
+      fontFamily: "Inter, sans-serif",
+    },
+    er: { layoutDirection: "TB", entityPadding: 10, useMaxWidth: false },
+  });
+</script>
+</head>
+<body>
+<header class="page">
+  <h1>CRUX — Entity Relationship Diagram</h1>
+  <p>Turning Problems into Teams · generated from the SQLAlchemy models</p>
+  <div class="stats">
+    <div class="stat"><b>39</b><span>Tables</span></div>
+    <div class="stat"><b>316</b><span>Columns</span></div>
+    <div class="stat"><b>66</b><span>Foreign keys</span></div>
+    <div class="stat"><b>8</b><span>Subsystems</span></div>
+  </div>
+</header>
+
+<main>
+  <h2>Diagram</h2>
+  <div class="legend"><span class="legend-item"><i style="background:#0B6E88"></i>Identity &amp; Profile</span><span class="legend-item"><i style="background:#FF6B57"></i>Problems</span><span class="legend-item"><i style="background:#534AB7"></i>Teams</span><span class="legend-item"><i style="background:#0F6E56"></i>Workspace</span><span class="legend-item"><i style="background:#BA7517"></i>Discussion</span><span class="legend-item"><i style="background:#A32D2D"></i>Outcomes &amp; Reputation</span><span class="legend-item"><i style="background:#1a9dbf"></i>AI Matching</span><span class="legend-item"><i style="background:#5A6C80"></i>Platform</span></div>
+  <div class="diagram">
+    <pre class="mermaid">
+erDiagram
+    ai_match_cache {
+        int id PK
+        uuid user_id FK
+        uuid matched_user_id FK
+        uuid matched_problem_id FK
+        float match_score
+        jsonb match_reasons
+        timestamptz computed_at
+    }
+    audit_logs {
+        uuid id PK
+        uuid actor_id FK
+        varchar action
+        varchar target_type
+        varchar target_id
+        jsonb detail
+        inet ip_address
+        varchar user_agent
+        timestamptz created_at
+    }
+    auth_tokens {
+        uuid id PK
+        uuid user_id FK
+        varchar token_hash
+        varchar token_type
+        timestamptz expires_at
+        timestamptz used_at
+        timestamptz created_at
+    }
+    badges {
+        int id PK
+        varchar slug
+        varchar name
+        varchar description
+        varchar icon
+        int points
+        timestamptz created_at
+    }
+    chat_channels {
+        uuid id PK
+        uuid team_id FK
+        varchar name
+        text description
+        bool is_default
+        uuid created_by FK
+        timestamptz created_at
+    }
+    chat_messages {
+        uuid id PK
+        uuid channel_id FK
+        uuid sender_id FK
+        text content
+        bool is_edited
+        bool is_deleted
+        uuid reply_to_id FK
+        timestamptz created_at
+        timestamptz edited_at
+    }
+    comment_votes {
+        int id PK
+        uuid comment_id FK
+        uuid user_id FK
+        timestamptz created_at
+    }
+    comments {
+        uuid id PK
+        uuid discussion_id FK
+        uuid parent_id FK
+        uuid author_id FK
+        text body
+        int upvotes
+        bool is_deleted
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    connections {
+        uuid id PK
+        uuid requester_id FK
+        uuid addressee_id FK
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    discussions {
+        uuid id PK
+        uuid problem_id FK
+        uuid created_by FK
+        varchar title
+        varchar category
+        bool is_pinned
+        bool is_locked
+        int view_count
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    domains {
+        int id PK
+        varchar name
+        varchar slug
+        varchar icon
+        text description
+        timestamptz created_at
+    }
+    files {
+        uuid id PK
+        uuid team_id FK
+        uuid uploaded_by FK
+        varchar file_name
+        varchar storage_key
+        varchar mime_type
+        int size_bytes
+        bool is_pinned
+        timestamptz created_at
+    }
+    interests {
+        int id PK
+        varchar name
+        varchar slug
+        varchar icon
+        timestamptz created_at
+    }
+    join_requests {
+        uuid id PK
+        uuid team_id FK
+        uuid user_id FK
+        text message
+        enum status
+        uuid reviewed_by FK
+        timestamptz reviewed_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    message_reactions {
+        int id PK
+        uuid message_id FK
+        uuid user_id FK
+        varchar emoji
+        timestamptz created_at
+    }
+    milestones {
+        uuid id PK
+        uuid team_id FK
+        uuid created_by FK
+        varchar title
+        text description
+        timestamptz due_date
+        bool is_complete
+        timestamptz completed_at
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    notes {
+        uuid id PK
+        uuid team_id FK
+        uuid created_by FK
+        varchar title
+        text content
+        bool is_pinned
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    notifications {
+        uuid id PK
+        uuid user_id FK
+        varchar type
+        varchar title
+        text body
+        varchar action_url
+        bool is_read
+        jsonb metadata
+        timestamptz created_at
+    }
+    problem_embeddings {
+        int id PK
+        uuid problem_id FK
+        vector384 embedding
+        varchar model_ver
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    problem_skills {
+        int id PK
+        uuid problem_id FK
+        int skill_id FK
+        bool is_required
+    }
+    problems {
+        uuid id PK
+        uuid created_by FK
+        int domain_id FK
+        varchar title
+        varchar slug
+        text description
+        enum status
+        enum impact_category
+        enum duration
+        int expected_team_size
+        varchar location
+        bool is_remote
+        int view_count
+        int save_count
+        bool is_published
+        bool is_flagged
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    reports {
+        uuid id PK
+        uuid reporter_id FK
+        enum target_type
+        uuid target_id
+        enum reason
+        text details
+        enum status
+        text resolution
+        uuid reviewed_by FK
+        timestamptz reviewed_at
+        timestamptz created_at
+    }
+    reputation_events {
+        bigint id PK
+        uuid user_id FK
+        varchar event_type
+        int points
+        uuid context_id
+        varchar context_type
+        text description
+        timestamptz created_at
+    }
+    reviews {
+        uuid id PK
+        uuid team_id FK
+        uuid reviewer_id FK
+        uuid reviewee_id FK
+        smallint rating
+        text comment
+        timestamptz created_at
+    }
+    saved_problems {
+        int id PK
+        uuid user_id FK
+        uuid problem_id FK
+        timestamptz created_at
+    }
+    showcase_images {
+        uuid id PK
+        uuid showcase_id FK
+        varchar url
+        varchar storage_key
+        varchar caption
+        int sort_order
+        timestamptz created_at
+    }
+    showcases {
+        uuid id PK
+        uuid team_id FK
+        uuid problem_id FK
+        varchar title
+        text description
+        varchar demo_url
+        varchar github_url
+        varchar thumbnail_url
+        jsonb impact_metrics
+        bool is_published
+        int view_count
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    skills {
+        int id PK
+        varchar name
+        varchar slug
+        varchar category
+        timestamptz created_at
+    }
+    task_assignees {
+        int id PK
+        uuid task_id FK
+        uuid user_id FK
+        timestamptz assigned_at
+    }
+    tasks {
+        uuid id PK
+        uuid team_id FK
+        uuid milestone_id FK
+        uuid created_by FK
+        varchar title
+        text description
+        enum status
+        enum priority
+        timestamptz due_date
+        int sort_order
+        smallint progress_pct
+        timestamptz completed_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    team_invites {
+        uuid id PK
+        uuid team_id FK
+        uuid invitee_id FK
+        uuid invited_by FK
+        enum role
+        text message
+        enum status
+        timestamptz responded_at
+        timestamptz created_at
+    }
+    team_members {
+        uuid id PK
+        uuid team_id FK
+        uuid user_id FK
+        enum role
+        timestamptz joined_at
+    }
+    teams {
+        uuid id PK
+        uuid problem_id FK
+        varchar name
+        varchar slug
+        text mission
+        varchar avatar_url
+        bool is_recruiting
+        int max_size
+        bool is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    user_badges {
+        int id PK
+        uuid user_id FK
+        int badge_id FK
+        timestamptz awarded_at
+        text context
+    }
+    user_embeddings {
+        int id PK
+        uuid user_id FK
+        vector384 embedding
+        varchar model_ver
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    user_interests {
+        int id PK
+        uuid user_id FK
+        int interest_id FK
+        timestamptz created_at
+    }
+    user_looking_for {
+        int id PK
+        uuid user_id FK
+        enum looking_for
+        timestamptz created_at
+    }
+    user_skills {
+        int id PK
+        uuid user_id FK
+        int skill_id FK
+        enum level
+        timestamptz created_at
+    }
+    users {
+        uuid id PK
+        varchar email
+        varchar username
+        varchar hashed_password
+        varchar full_name
+        varchar avatar_url
+        text bio
+        text mission_statement
+        varchar location
+        enum role
+        enum availability
+        enum profile_visibility
+        int reputation_score
+        enum reputation_level
+        varchar google_id
+        bool email_verified
+        varchar github_url
+        varchar linkedin_url
+        varchar portfolio_url
+        bool show_email
+        bool show_skills
+        bool show_reputation
+        bool allow_ai_matching
+        bool is_active
+        bool is_suspended
+        text suspended_reason
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz last_seen_at
+    }
+    users ||--o{ ai_match_cache : &quot;user_id&quot;
+    users |o--o{ ai_match_cache : &quot;matched_user_id&quot;
+    problems |o--o{ ai_match_cache : &quot;matched_problem_id&quot;
+    users |o--o{ audit_logs : &quot;actor_id&quot;
+    users ||--o{ auth_tokens : &quot;user_id&quot;
+    teams ||--o{ chat_channels : &quot;team_id&quot;
+    users |o--o{ chat_channels : &quot;created_by&quot;
+    chat_channels ||--o{ chat_messages : &quot;channel_id&quot;
+    users |o--o{ chat_messages : &quot;sender_id&quot;
+    chat_messages |o--o{ chat_messages : &quot;reply_to_id&quot;
+    comments ||--o{ comment_votes : &quot;comment_id&quot;
+    users ||--o{ comment_votes : &quot;user_id&quot;
+    discussions ||--o{ comments : &quot;discussion_id&quot;
+    comments |o--o{ comments : &quot;parent_id&quot;
+    users |o--o{ comments : &quot;author_id&quot;
+    users ||--o{ connections : &quot;requester_id&quot;
+    users ||--o{ connections : &quot;addressee_id&quot;
+    problems ||--o{ discussions : &quot;problem_id&quot;
+    users |o--o{ discussions : &quot;created_by&quot;
+    teams ||--o{ files : &quot;team_id&quot;
+    users |o--o{ files : &quot;uploaded_by&quot;
+    teams ||--o{ join_requests : &quot;team_id&quot;
+    users ||--o{ join_requests : &quot;user_id&quot;
+    users |o--o{ join_requests : &quot;reviewed_by&quot;
+    chat_messages ||--o{ message_reactions : &quot;message_id&quot;
+    users ||--o{ message_reactions : &quot;user_id&quot;
+    teams ||--o{ milestones : &quot;team_id&quot;
+    users |o--o{ milestones : &quot;created_by&quot;
+    teams ||--o{ notes : &quot;team_id&quot;
+    users |o--o{ notes : &quot;created_by&quot;
+    users ||--o{ notifications : &quot;user_id&quot;
+    problems ||--o{ problem_embeddings : &quot;problem_id&quot;
+    problems ||--o{ problem_skills : &quot;problem_id&quot;
+    skills ||--o{ problem_skills : &quot;skill_id&quot;
+    users |o--o{ problems : &quot;created_by&quot;
+    domains |o--o{ problems : &quot;domain_id&quot;
+    users |o--o{ reports : &quot;reporter_id&quot;
+    users |o--o{ reports : &quot;reviewed_by&quot;
+    users ||--o{ reputation_events : &quot;user_id&quot;
+    teams ||--o{ reviews : &quot;team_id&quot;
+    users ||--o{ reviews : &quot;reviewer_id&quot;
+    users ||--o{ reviews : &quot;reviewee_id&quot;
+    users ||--o{ saved_problems : &quot;user_id&quot;
+    problems ||--o{ saved_problems : &quot;problem_id&quot;
+    showcases ||--o{ showcase_images : &quot;showcase_id&quot;
+    teams ||--o{ showcases : &quot;team_id&quot;
+    problems ||--o{ showcases : &quot;problem_id&quot;
+    tasks ||--o{ task_assignees : &quot;task_id&quot;
+    users ||--o{ task_assignees : &quot;user_id&quot;
+    teams ||--o{ tasks : &quot;team_id&quot;
+    milestones |o--o{ tasks : &quot;milestone_id&quot;
+    users |o--o{ tasks : &quot;created_by&quot;
+    teams ||--o{ team_invites : &quot;team_id&quot;
+    users ||--o{ team_invites : &quot;invitee_id&quot;
+    users |o--o{ team_invites : &quot;invited_by&quot;
+    teams ||--o{ team_members : &quot;team_id&quot;
+    users ||--o{ team_members : &quot;user_id&quot;
+    problems ||--o{ teams : &quot;problem_id&quot;
+    users ||--o{ user_badges : &quot;user_id&quot;
+    badges ||--o{ user_badges : &quot;badge_id&quot;
+    users ||--o{ user_embeddings : &quot;user_id&quot;
+    users ||--o{ user_interests : &quot;user_id&quot;
+    interests ||--o{ user_interests : &quot;interest_id&quot;
+    users ||--o{ user_looking_for : &quot;user_id&quot;
+    users ||--o{ user_skills : &quot;user_id&quot;
+    skills ||--o{ user_skills : &quot;skill_id&quot;
+    </pre>
+  </div>
+
+  <h2>Table reference</h2>
+  <h3 class="group-heading" style="border-left-color:#0B6E88">Identity &amp; Profile <span class="count">8 tables</span></h3>
+<div class="grid">
+<section class="card" id="users"><header style="background:#0B6E88">users</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">email</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">username</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">hashed_password</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">full_name</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">avatar_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">bio</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">mission_statement</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">location</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">role</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">availability</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">profile_visibility</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reputation_score</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reputation_level</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">google_id</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span></td></tr><tr><td class="col">email_verified</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">github_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">linkedin_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">portfolio_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">show_email</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">show_skills</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">show_reputation</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">allow_ai_matching</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_active</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_suspended</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">suspended_reason</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">last_seen_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="skills"><header style="background:#0B6E88">skills</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">category</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="user_skills"><header style="background:#0B6E88">user_skills</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">skill_id</td><td class="type">int</td><td class="flags"><span class="flag fk">FK &rarr; skills</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">level</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="interests"><header style="background:#0B6E88">interests</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">icon</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="user_interests"><header style="background:#0B6E88">user_interests</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">interest_id</td><td class="type">int</td><td class="flags"><span class="flag fk">FK &rarr; interests</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="user_looking_for"><header style="background:#0B6E88">user_looking_for</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">looking_for</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="connections"><header style="background:#0B6E88">connections</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">requester_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">addressee_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">status</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="auth_tokens"><header style="background:#0B6E88">auth_tokens</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">token_hash</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">token_type</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">expires_at</td><td class="type">timestamptz</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">used_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#FF6B57">Problems <span class="count">4 tables</span></h3>
+<div class="grid">
+<section class="card" id="domains"><header style="background:#FF6B57">domains</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">icon</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="problems"><header style="background:#FF6B57">problems</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">domain_id</td><td class="type">int</td><td class="flags"><span class="flag fk">FK &rarr; domains</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">status</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">impact_category</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">duration</td><td class="type">enum</td><td class="flags"></td></tr><tr><td class="col">expected_team_size</td><td class="type">int</td><td class="flags"></td></tr><tr><td class="col">location</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">is_remote</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">view_count</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">save_count</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_published</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_flagged</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="problem_skills"><header style="background:#FF6B57">problem_skills</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">skill_id</td><td class="type">int</td><td class="flags"><span class="flag fk">FK &rarr; skills</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_required</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr></table></section>
+<section class="card" id="saved_problems"><header style="background:#FF6B57">saved_problems</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#534AB7">Teams <span class="count">4 tables</span></h3>
+<div class="grid">
+<section class="card" id="teams"><header style="background:#534AB7">teams</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">mission</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">avatar_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">is_recruiting</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">max_size</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_active</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="team_members"><header style="background:#534AB7">team_members</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">role</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">joined_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="join_requests"><header style="background:#534AB7">join_requests</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">message</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">status</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reviewed_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">reviewed_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="team_invites"><header style="background:#534AB7">team_invites</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">invitee_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">invited_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">role</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">message</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">status</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">responded_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#0F6E56">Workspace <span class="count">8 tables</span></h3>
+<div class="grid">
+<section class="card" id="milestones"><header style="background:#0F6E56">milestones</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">due_date</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">is_complete</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">completed_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">sort_order</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="tasks"><header style="background:#0F6E56">tasks</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">milestone_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; milestones</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">status</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">priority</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">due_date</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">sort_order</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">progress_pct</td><td class="type">smallint</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">completed_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="task_assignees"><header style="background:#0F6E56">task_assignees</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">task_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; tasks</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">assigned_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="notes"><header style="background:#0F6E56">notes</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">content</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">is_pinned</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="files"><header style="background:#0F6E56">files</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">uploaded_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">file_name</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">storage_key</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">mime_type</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">size_bytes</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_pinned</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="chat_channels"><header style="background:#0F6E56">chat_channels</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">is_default</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="chat_messages"><header style="background:#0F6E56">chat_messages</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">channel_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; chat_channels</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">sender_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">content</td><td class="type">text</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_edited</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_deleted</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reply_to_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; chat_messages</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">edited_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="message_reactions"><header style="background:#0F6E56">message_reactions</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">message_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; chat_messages</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">emoji</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#BA7517">Discussion <span class="count">3 tables</span></h3>
+<div class="grid">
+<section class="card" id="discussions"><header style="background:#BA7517">discussions</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">category</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_pinned</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_locked</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">view_count</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="comments"><header style="background:#BA7517">comments</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">discussion_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; discussions</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">parent_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; comments</span></td></tr><tr><td class="col">author_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">body</td><td class="type">text</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">upvotes</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">is_deleted</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="comment_votes"><header style="background:#BA7517">comment_votes</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">comment_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; comments</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#A32D2D">Outcomes &amp; Reputation <span class="count">6 tables</span></h3>
+<div class="grid">
+<section class="card" id="showcases"><header style="background:#A32D2D">showcases</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">demo_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">github_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">thumbnail_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">impact_metrics</td><td class="type">jsonb</td><td class="flags"></td></tr><tr><td class="col">is_published</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">view_count</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="showcase_images"><header style="background:#A32D2D">showcase_images</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">showcase_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; showcases</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">url</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">storage_key</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">caption</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">sort_order</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="reputation_events"><header style="background:#A32D2D">reputation_events</header><table><tr><td class="col">id</td><td class="type">bigint</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">event_type</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">points</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">context_id</td><td class="type">uuid</td><td class="flags"></td></tr><tr><td class="col">context_type</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">description</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="badges"><header style="background:#A32D2D">badges</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">slug</td><td class="type">varchar</td><td class="flags"><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">name</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">description</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">icon</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">points</td><td class="type">int</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="user_badges"><header style="background:#A32D2D">user_badges</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">badge_id</td><td class="type">int</td><td class="flags"><span class="flag fk">FK &rarr; badges</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">awarded_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">context</td><td class="type">text</td><td class="flags"></td></tr></table></section>
+<section class="card" id="reviews"><header style="background:#A32D2D">reviews</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">team_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; teams</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reviewer_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reviewee_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">rating</td><td class="type">smallint</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">comment</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#1a9dbf">AI Matching <span class="count">3 tables</span></h3>
+<div class="grid">
+<section class="card" id="user_embeddings"><header style="background:#1a9dbf">user_embeddings</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">embedding</td><td class="type">vector384</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">model_ver</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="problem_embeddings"><header style="background:#1a9dbf">problem_embeddings</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span><span class="flag uq">UQ</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">embedding</td><td class="type">vector384</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">model_ver</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">updated_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="ai_match_cache"><header style="background:#1a9dbf">ai_match_cache</header><table><tr><td class="col">id</td><td class="type">int</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">matched_user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">matched_problem_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; problems</span></td></tr><tr><td class="col">match_score</td><td class="type">float</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">match_reasons</td><td class="type">jsonb</td><td class="flags"></td></tr><tr><td class="col">computed_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+<h3 class="group-heading" style="border-left-color:#5A6C80">Platform <span class="count">3 tables</span></h3>
+<div class="grid">
+<section class="card" id="notifications"><header style="background:#5A6C80">notifications</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">user_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">type</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">title</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">body</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">action_url</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">is_read</td><td class="type">bool</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">metadata</td><td class="type">jsonb</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="reports"><header style="background:#5A6C80">reports</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">reporter_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">target_type</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">target_id</td><td class="type">uuid</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">reason</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">details</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">status</td><td class="type">enum</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">resolution</td><td class="type">text</td><td class="flags"></td></tr><tr><td class="col">reviewed_by</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">reviewed_at</td><td class="type">timestamptz</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+<section class="card" id="audit_logs"><header style="background:#5A6C80">audit_logs</header><table><tr><td class="col">id</td><td class="type">uuid</td><td class="flags"><span class="flag pk">PK</span></td></tr><tr><td class="col">actor_id</td><td class="type">uuid</td><td class="flags"><span class="flag fk">FK &rarr; users</span></td></tr><tr><td class="col">action</td><td class="type">varchar</td><td class="flags"><span class="flag nn">NOT NULL</span></td></tr><tr><td class="col">target_type</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">target_id</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">detail</td><td class="type">jsonb</td><td class="flags"></td></tr><tr><td class="col">ip_address</td><td class="type">inet</td><td class="flags"></td></tr><tr><td class="col">user_agent</td><td class="type">varchar</td><td class="flags"></td></tr><tr><td class="col">created_at</td><td class="type">timestamptz</td><td class="flags"></td></tr></table></section>
+</div>
+</main>
+
+<footer>
+  Regenerate with <code>python scripts/generate_docs.py</code> from
+  <code>crux-backend/</code>. Never edit this file by hand.
+</footer>
+</body>
+</html>

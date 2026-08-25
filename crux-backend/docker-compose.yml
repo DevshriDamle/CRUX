@@ -1,0 +1,73 @@
+# CRUX — local development stack.
+#
+#   docker compose up -d db        # just Postgres, run the API on the host
+#   docker compose up --build      # everything in containers
+#
+# Postgres is published on 5433 so it does not clash with a PostgreSQL
+# installation already listening on 5432.
+
+name: crux
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: crux-postgres
+    environment:
+      POSTGRES_USER: crux
+      POSTGRES_PASSWORD: crux_password
+      POSTGRES_DB: crux_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crux -d crux_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional: shared rate limiting across API replicas.
+  # The API falls back to an in-process limiter when REDIS_URL is unset.
+  redis:
+    image: redis:7-alpine
+    container_name: crux-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    profiles: ["full"]
+
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_AI: "0"
+    container_name: crux-api
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://crux:crux_password@db:5432/crux_db
+      STORAGE_PROVIDER: local
+      LOCAL_UPLOAD_DIR: /app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    profiles: ["full"]
+
+volumes:
+  pg_data:
+    name: crux_pg_data
+  uploads:
+    name: crux_uploads

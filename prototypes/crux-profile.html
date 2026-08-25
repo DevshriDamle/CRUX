@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CRUX — User Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --p:      #0B6E88;
+  --p-dk:   #0a5d74;
+  --p-lt:   #E6F4F8;
+  --sec:    #0D2B52;
+  --acc:    #FF6B57;
+  --acc-lt: #FFF1EF;
+  --bg:     #F8FAFC;
+  --sur:    #FFFFFF;
+  --bdr:    rgba(13,43,82,0.1);
+  --bdr-s:  rgba(13,43,82,0.18);
+  --txt:    #0D1B2A;
+  --txt-m:  #5A6C80;
+  --txt-f:  #9DAFC0;
+  --grn:    #0F6E56;
+  --grn-lt: #E1F5EE;
+  --amb:    #BA7517;
+  --amb-lt: #FAEEDA;
+  --red:    #A32D2D;
+  --red-lt: #FCEBEB;
+  --pur:    #534AB7;
+  --pur-lt: #EEEDFE;
+  --sw: 220px;
+  --th: 52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6;overflow-x:hidden;}
+
+/* ── LAYOUT ── */
+.app{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);background:var(--sur);border-right:1px solid var(--bdr);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:40;}
+.sb-logo{padding:16px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--sec);}
+.logo-mark{width:28px;height:28px;background:var(--p);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--txt-f);padding:8px 8px 4px;margin-top:4px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:500;color:var(--txt-m);cursor:pointer;transition:all 0.1s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left;font-family:inherit;}
+.nav-item:hover{background:var(--bg);color:var(--txt);}
+.nav-item.active{background:var(--p-lt);color:var(--p);font-weight:600;}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0;}
+.sb-user{padding:12px 14px;border-top:1px solid var(--bdr);display:flex;align-items:center;gap:8px;}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;flex-shrink:0;}
+.av-sm{width:26px;height:26px;font-size:10px;}
+.av-md{width:36px;height:36px;font-size:13px;}
+.av-lg{width:48px;height:48px;font-size:16px;}
+.av-xl{width:80px;height:80px;font-size:24px;}
+.av-2xl{width:96px;height:96px;font-size:28px;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;}
+.topbar{height:var(--th);background:var(--sur);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:30;}
+.tb-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--sec);flex:1;}
+.tb-btn{padding:6px 16px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all 0.1s;}
+.tb-primary{background:var(--p);color:white;}
+.tb-primary:hover{background:var(--p-dk);}
+.tb-outline{background:transparent;color:var(--txt);border:1px solid var(--bdr-s);}
+.tb-outline:hover{background:var(--bg);}
+
+/* ── PROFILE TABS ── */
+.profile-tabs{background:var(--sur);border-bottom:1px solid var(--bdr);display:flex;padding:0 24px;gap:0;}
+.ptab{padding:10px 18px;font-size:13px;font-weight:500;color:var(--txt-m);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.1s;font-family:inherit;}
+.ptab:hover{color:var(--txt);}
+.ptab.active{color:var(--p);border-bottom-color:var(--p);font-weight:600;}
+
+/* ── PAGE ── */
+.page-body{padding:28px 24px;max-width:1100px;margin:0 auto;width:100%;}
+
+/* ── PROFILE HEADER ── */
+.profile-header{background:var(--sur);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;margin-bottom:20px;}
+.profile-cover{height:140px;background:linear-gradient(135deg,var(--sec) 0%,var(--p) 60%,#1a9dbf 100%);position:relative;}
+.cover-pattern{position:absolute;inset:0;opacity:0.08;background-image:radial-gradient(circle,white 1px,transparent 1px);background-size:24px 24px;}
+.profile-header-body{padding:0 28px 24px;position:relative;}
+.avatar-wrap{position:relative;display:inline-block;margin-top:-48px;margin-bottom:12px;}
+.avatar-ring{border:4px solid var(--sur);border-radius:50%;}
+.online-badge{position:absolute;bottom:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--grn);border:3px solid var(--sur);}
+.profile-main-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.profile-name{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--txt);margin-bottom:2px;}
+.profile-username{font-size:14px;color:var(--txt-m);margin-bottom:8px;}
+.profile-mission{font-size:14px;color:var(--txt);font-style:italic;max-width:520px;line-height:1.6;padding:10px 14px;background:var(--bg);border-left:3px solid var(--p);border-radius:0 8px 8px 0;margin-bottom:14px;}
+.profile-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+.pmeta-item{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--txt-m);}
+.pmeta-item a{color:var(--p);text-decoration:none;}
+.pmeta-item a:hover{text-decoration:underline;}
+.profile-actions{display:flex;gap:8px;flex-shrink:0;margin-top:4px;}
+.rep-level{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.level-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:700;}
+.level-explorer{background:var(--p-lt);color:var(--p);}
+.level-collab{background:var(--grn-lt);color:var(--grn);}
+.level-builder{background:var(--pur-lt);color:var(--pur);}
+.level-innovator{background:var(--amb-lt);color:var(--amb);}
+.level-impact{background:var(--acc-lt);color:var(--acc);}
+.rep-score{font-size:13px;color:var(--txt-m);}
+.rep-prog-wrap{display:flex;align-items:center;gap:10px;max-width:260px;}
+.rep-prog-bar{flex:1;height:5px;background:var(--bg);border-radius:3px;border:1px solid var(--bdr);}
+.rep-prog-fill{height:100%;border-radius:3px;background:var(--p);}
+.rep-prog-label{font-size:11px;color:var(--txt-f);white-space:nowrap;}
+
+/* ── STAT PILLS ── */
+.stat-pills{display:flex;gap:0;border-top:1px solid var(--bdr);margin-top:4px;}
+.stat-pill{flex:1;padding:14px 20px;text-align:center;border-right:1px solid var(--bdr);}
+.stat-pill:last-child{border-right:none;}
+.sp-num{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--txt);}
+.sp-label{font-size:11px;color:var(--txt-m);margin-top:2px;}
+
+/* ── GRID LAYOUT ── */
+.profile-grid{display:grid;grid-template-columns:320px 1fr;gap:16px;}
+.col-left{display:flex;flex-direction:column;gap:16px;}
+.col-right{display:flex;flex-direction:column;gap:16px;}
+
+/* ── CARDS ── */
+.card{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.card-hd{padding:14px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;}
+.card-title{font-size:13px;font-weight:700;color:var(--txt);flex:1;}
+.card-action{font-size:12px;font-weight:600;color:var(--p);border:none;background:none;cursor:pointer;font-family:inherit;}
+.card-body{padding:16px 18px;}
+
+/* ── SKILLS ── */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-chip{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:default;transition:all 0.1s;border:1px solid transparent;}
+.skill-expert{background:var(--sec);color:white;}
+.skill-advanced{background:var(--p);color:white;}
+.skill-intermediate{background:var(--p-lt);color:var(--p);border-color:rgba(11,110,136,0.2);}
+.skill-beginner{background:var(--bg);color:var(--txt-m);border-color:var(--bdr-s);}
+.skill-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0.6;}
+
+/* ── INTERESTS ── */
+.interests-wrap{display:flex;flex-wrap:wrap;gap:7px;}
+.interest-chip{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:600;background:var(--bg);color:var(--txt-m);border:1px solid var(--bdr-s);cursor:pointer;transition:all 0.1s;}
+.interest-chip:hover,.interest-chip.on{background:var(--p-lt);color:var(--p);border-color:rgba(11,110,136,0.25);}
+
+/* ── LOOKING FOR ── */
+.looking-wrap{display:flex;flex-direction:column;gap:8px;}
+.looking-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;font-size:13px;font-weight:500;color:var(--txt);}
+.looking-icon{font-size:16px;}
+
+/* ── AVAILABILITY ── */
+.avail-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;background:var(--grn-lt);color:var(--grn);}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--grn);}
+
+/* ── LINKS ── */
+.links-wrap{display:flex;flex-direction:column;gap:8px;}
+.link-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;font-size:13px;color:var(--p);font-weight:500;cursor:pointer;text-decoration:none;transition:border-color 0.1s;}
+.link-row:hover{border-color:var(--p);}
+.link-icon{font-size:16px;width:20px;text-align:center;}
+
+/* ── BADGES ── */
+.badges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.badge-card{background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.12s;}
+.badge-card:hover{border-color:var(--p);background:var(--p-lt);}
+.badge-card.locked{opacity:0.4;filter:grayscale(1);cursor:default;}
+.badge-card.locked:hover{border-color:var(--bdr);background:var(--bg);}
+.badge-icon{font-size:28px;margin-bottom:8px;}
+.badge-name{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:2px;}
+.badge-desc{font-size:10px;color:var(--txt-m);line-height:1.4;}
+
+/* ── ACTIVITY FEED ── */
+.activity-row{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid var(--bdr);}
+.activity-row:last-child{border-bottom:none;}
+.act-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.act-content{flex:1;}
+.act-text{font-size:13px;color:var(--txt);line-height:1.5;}
+.act-text strong{font-weight:600;}
+.act-time{font-size:11px;color:var(--txt-f);margin-top:2px;}
+.act-link{color:var(--p);font-weight:600;cursor:pointer;}
+
+/* ── PROJECTS ── */
+.project-card{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--bdr);}
+.project-card:last-child{border-bottom:none;}
+.proj-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.proj-info{flex:1;}
+.proj-title{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:3px;}
+.proj-desc{font-size:12px;color:var(--txt-m);line-height:1.5;margin-bottom:8px;}
+.proj-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.proj-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;}
+.proj-footer{display:flex;align-items:center;gap:12px;}
+.proj-meta{font-size:11px;color:var(--txt-f);display:flex;align-items:center;gap:4px;}
+.proj-status{font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;}
+.ps-active{background:var(--grn-lt);color:var(--grn);}
+.ps-complete{background:var(--p-lt);color:var(--p);}
+
+/* ── REPUTATION DETAILS ── */
+.rep-breakdown{display:flex;flex-direction:column;gap:0;}
+.rep-row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--bdr);}
+.rep-row:last-child{border-bottom:none;}
+.rep-icon{font-size:18px;width:24px;text-align:center;}
+.rep-label{font-size:13px;color:var(--txt);flex:1;}
+.rep-points{font-size:13px;font-weight:700;color:var(--p);}
+.rep-bar-wrap{width:80px;}
+.rep-bar{height:4px;background:var(--bg);border-radius:2px;}
+.rep-bar-fill{height:4px;border-radius:2px;background:var(--p);}
+
+/* ── SETTINGS TAB ── */
+.settings-grid{display:grid;grid-template-columns:200px 1fr;gap:16px;}
+.settings-nav{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;height:fit-content;}
+.snav-item{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--txt-m);cursor:pointer;border-bottom:1px solid var(--bdr);border:none;background:none;width:100%;text-align:left;font-family:inherit;transition:background 0.1s;}
+.snav-item:last-child{border-bottom:none;}
+.snav-item:hover{background:var(--bg);}
+.snav-item.active{background:var(--p-lt);color:var(--p);font-weight:600;}
+.settings-panel{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:24px;}
+.sp-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--txt);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--bdr);}
+.form-group{margin-bottom:18px;}
+.form-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--txt-m);margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--bdr-s);font-family:inherit;font-size:14px;color:var(--txt);outline:none;background:var(--bg);transition:border-color 0.15s;}
+.form-input:focus{border-color:var(--p);background:white;}
+.form-textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--bdr-s);font-family:inherit;font-size:14px;color:var(--txt);outline:none;background:var(--bg);resize:vertical;min-height:80px;transition:border-color 0.15s;}
+.form-textarea:focus{border-color:var(--p);background:white;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bdr);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-info{flex:1;}
+.toggle-label{font-size:14px;font-weight:600;color:var(--txt);}
+.toggle-desc{font-size:12px;color:var(--txt-m);margin-top:2px;}
+.toggle{width:40px;height:22px;border-radius:11px;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0;}
+.toggle.on{background:var(--p);}
+.toggle.off{background:var(--bdr-s);}
+.toggle-thumb{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;background:white;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.toggle.on .toggle-thumb{left:21px;}
+.toggle.off .toggle-thumb{left:3px;}
+.save-btn{padding:10px 24px;border-radius:9px;background:var(--p);color:white;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:background 0.1s;}
+.save-btn:hover{background:var(--p-dk);}
+.danger-zone{border:1px solid var(--red-lt);border-radius:10px;padding:16px;margin-top:20px;}
+.dz-title{font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px;}
+.dz-desc{font-size:13px;color:var(--txt-m);margin-bottom:12px;}
+.dz-btn{padding:8px 18px;border-radius:8px;background:var(--red-lt);color:var(--red);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(163,45,45,0.2);transition:all 0.1s;}
+.dz-btn:hover{background:#f5d6d6;}
+
+/* ── PRIVACY SELECTOR ── */
+.privacy-opts{display:flex;gap:8px;}
+.privacy-opt{flex:1;padding:8px 10px;border-radius:8px;border:1.5px solid var(--bdr-s);background:var(--bg);font-family:inherit;font-size:12px;font-weight:600;color:var(--txt-m);cursor:pointer;text-align:center;transition:all 0.1s;}
+.privacy-opt.sel{background:var(--p-lt);color:var(--p);border-color:var(--p);}
+
+/* ── REVIEW CARD ── */
+.review-card{padding:14px 18px;border-bottom:1px solid var(--bdr);}
+.review-card:last-child{border-bottom:none;}
+.rc-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.rc-name{font-size:13px;font-weight:700;color:var(--txt);}
+.rc-role{font-size:12px;color:var(--txt-m);}
+.stars{color:#F5A623;font-size:14px;letter-spacing:1px;}
+.rc-text{font-size:13px;color:var(--txt);line-height:1.6;}
+.rc-time{font-size:11px;color:var(--txt-f);margin-top:4px;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--bdr-s);border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 22 22" fill="none" width="18" height="18">
+        <path d="M16 4C16 4 13.5 2 9.5 2C5.5 2 2 5.5 2 10C2 14.5 5.5 18 9.5 18C13.5 18 16 16 16 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M12 7L16 4L20 7" stroke="#FF6B57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 4V13" stroke="#FF6B57" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    CRUX
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-label">Main</div>
+    <button class="nav-item" onclick="location.href='crux-platform.html'"><span class="nav-icon">🏠</span> Home</button>
+    <button class="nav-item" onclick="location.href='crux-platform.html'"><span class="nav-icon">🔍</span> Problems</button>
+    <button class="nav-item" onclick="location.href='crux-workspace.html'"><span class="nav-icon">👥</span> My Teams</button>
+    <button class="nav-item"><span class="nav-icon">💬</span> Messages</button>
+    <div class="nav-label">Discover</div>
+    <button class="nav-item"><span class="nav-icon">✨</span> AI Matches</button>
+    <button class="nav-item"><span class="nav-icon">🚀</span> Showcase</button>
+    <div class="nav-label">Account</div>
+    <button class="nav-item active"><span class="nav-icon">👤</span> Profile</button>
+    <button class="nav-item" onclick="showTab('settings')"><span class="nav-icon">⚙️</span> Settings</button>
+  </nav>
+  <div class="sb-user">
+    <div class="avatar av-md" style="background:var(--p);">AK</div>
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--txt);">Aarav Kumar</div>
+      <div style="font-size:11px;color:var(--txt-m);">Explorer · 124 rep</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ════ MAIN ════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-title">My Profile</div>
+    <button class="tb-btn tb-outline" onclick="showTab('settings')">⚙ Edit profile</button>
+    <button class="tb-btn tb-primary">Share profile ↗</button>
+  </div>
+
+  <!-- PROFILE TABS -->
+  <div class="profile-tabs">
+    <button class="ptab active" onclick="showTab('overview')" data-tab="overview">Overview</button>
+    <button class="ptab" onclick="showTab('projects')" data-tab="projects">Projects</button>
+    <button class="ptab" onclick="showTab('reputation')" data-tab="reputation">Reputation</button>
+    <button class="ptab" onclick="showTab('activity')" data-tab="activity">Activity</button>
+    <button class="ptab" onclick="showTab('settings')" data-tab="settings">Settings</button>
+  </div>
+
+  <!-- ════ OVERVIEW TAB ════ -->
+  <div id="tab-overview" class="page-body">
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+      <div class="profile-cover">
+        <div class="cover-pattern"></div>
+        <!-- subtle geometric accent -->
+        <svg style="position:absolute;right:40px;top:20px;opacity:0.12;" width="120" height="100" viewBox="0 0 120 100">
+          <polygon points="60,5 115,95 5,95" fill="none" stroke="white" stroke-width="2"/>
+          <polygon points="60,20 100,88 20,88" fill="none" stroke="white" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="profile-header-body">
+        <div class="avatar-wrap">
+          <div class="avatar av-2xl avatar-ring" style="background:var(--p);">AK</div>
+          <div class="online-badge"></div>
+        </div>
+
+        <div class="profile-main-row">
+          <div>
+            <div class="profile-name">Aarav Kumar</div>
+            <div class="profile-username">@aaravkumar · Mumbai, India</div>
+
+            <div class="rep-level">
+              <span class="level-badge level-explorer">⭐ Explorer</span>
+              <span class="rep-score">124 reputation points</span>
+            </div>
+            <div class="rep-prog-wrap" style="margin-bottom:14px;">
+              <span style="font-size:11px;color:var(--txt-f);white-space:nowrap;">→ Collaborator</span>
+              <div class="rep-prog-bar"><div class="rep-prog-fill" style="width:49%;"></div></div>
+              <span class="rep-prog-label">124 / 250 rep</span>
+            </div>
+
+            <div class="profile-mission">
+              "Using AI and IoT to improve agricultural sustainability in smallholder farming communities across South Asia and Sub-Saharan Africa."
+            </div>
+
+            <div class="profile-meta">
+              <span class="pmeta-item">🎓 BTech CSE · IIT Bombay (2nd year)</span>
+              <span class="pmeta-item">📅 Joined March 2026</span>
+              <span class="pmeta-item">🤝 <a href="#">2 active teams</a></span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="tb-btn tb-outline" onclick="showTab('settings')">✏ Edit</button>
+            <button class="tb-btn tb-primary">Connect</button>
+          </div>
+        </div>
+
+        <!-- STAT PILLS -->
+        <div class="stat-pills">
+          <div class="stat-pill"><div class="sp-num">7</div><div class="sp-label">Problems joined</div></div>
+          <div class="stat-pill"><div class="sp-num">2</div><div class="sp-label">Active teams</div></div>
+          <div class="stat-pill"><div class="sp-num">1</div><div class="sp-label">Projects completed</div></div>
+          <div class="stat-pill"><div class="sp-num">124</div><div class="sp-label">Reputation</div></div>
+          <div class="stat-pill"><div class="sp-num">12</div><div class="sp-label">Connections</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="profile-grid">
+
+      <!-- LEFT COL -->
+      <div class="col-left">
+
+        <!-- SKILLS -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">⚡</span>
+            <div class="card-title">Skills</div>
+            <button class="card-action" onclick="showTab('settings')">+ Add</button>
+          </div>
+          <div class="card-body">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);margin-bottom:8px;">Expert</div>
+            <div class="skills-wrap" style="margin-bottom:14px;">
+              <span class="skill-chip skill-expert">Python</span>
+              <span class="skill-chip skill-expert">Machine Learning</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);margin-bottom:8px;">Advanced</div>
+            <div class="skills-wrap" style="margin-bottom:14px;">
+              <span class="skill-chip skill-advanced">Computer Vision</span>
+              <span class="skill-chip skill-advanced">FastAPI</span>
+              <span class="skill-chip skill-advanced">PostgreSQL</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);margin-bottom:8px;">Intermediate</div>
+            <div class="skills-wrap" style="margin-bottom:14px;">
+              <span class="skill-chip skill-intermediate">React</span>
+              <span class="skill-chip skill-intermediate">Docker</span>
+              <span class="skill-chip skill-intermediate">IoT / MQTT</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);margin-bottom:8px;">Learning</div>
+            <div class="skills-wrap">
+              <span class="skill-chip skill-beginner">Rust</span>
+              <span class="skill-chip skill-beginner">Embedded C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERESTS -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">🌍</span>
+            <div class="card-title">Interests</div>
+            <button class="card-action" onclick="showTab('settings')">Edit</button>
+          </div>
+          <div class="card-body">
+            <div class="interests-wrap">
+              <span class="interest-chip on">🌱 Agriculture</span>
+              <span class="interest-chip on">♻️ Sustainability</span>
+              <span class="interest-chip on">🤖 AI / ML</span>
+              <span class="interest-chip on">🏥 Healthcare</span>
+              <span class="interest-chip on">📡 IoT</span>
+              <span class="interest-chip">🎓 Education</span>
+              <span class="interest-chip">💡 Innovation</span>
+              <span class="interest-chip">🌍 Climate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOOKING FOR -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">🔍</span>
+            <div class="card-title">Looking for</div>
+            <button class="card-action" onclick="showTab('settings')">Edit</button>
+          </div>
+          <div class="card-body">
+            <div class="looking-wrap">
+              <div class="looking-item"><span class="looking-icon">🏆</span> Hackathon Team</div>
+              <div class="looking-item"><span class="looking-icon">🚀</span> Startup Co-Founder</div>
+              <div class="looking-item"><span class="looking-icon">🔬</span> Research Collaborator</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AVAILABILITY + LINKS -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">📅</span>
+            <div class="card-title">Availability</div>
+          </div>
+          <div class="card-body">
+            <div class="avail-badge" style="margin-bottom:14px;">
+              <div class="avail-dot"></div> Part-time · Weekends
+            </div>
+            <div class="links-wrap">
+              <a class="link-row" href="#">
+                <span class="link-icon">🐙</span> github.com/aaravkumar
+                <span style="margin-left:auto;font-size:11px;color:var(--txt-f);">↗</span>
+              </a>
+              <a class="link-row" href="#">
+                <span class="link-icon">💼</span> linkedin.com/in/aaravkumar
+                <span style="margin-left:auto;font-size:11px;color:var(--txt-f);">↗</span>
+              </a>
+              <a class="link-row" href="#">
+                <span class="link-icon">🌐</span> aaravkumar.dev
+                <span style="margin-left:auto;font-size:11px;color:var(--txt-f);">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /col-left -->
+
+      <!-- RIGHT COL -->
+      <div class="col-right">
+
+        <!-- BADGES -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">🏅</span>
+            <div class="card-title">Badges earned</div>
+            <span style="font-size:12px;color:var(--txt-m);">4 / 12 unlocked</span>
+          </div>
+          <div class="card-body">
+            <div class="badges-grid">
+              <div class="badge-card">
+                <div class="badge-icon">🌱</div>
+                <div class="badge-name">First Problem</div>
+                <div class="badge-desc">Joined your first problem</div>
+              </div>
+              <div class="badge-card">
+                <div class="badge-icon">👥</div>
+                <div class="badge-name">Team Player</div>
+                <div class="badge-desc">Joined 2+ teams</div>
+              </div>
+              <div class="badge-card">
+                <div class="badge-icon">🤖</div>
+                <div class="badge-name">AI Advocate</div>
+                <div class="badge-desc">Applied ML to a real problem</div>
+              </div>
+              <div class="badge-card">
+                <div class="badge-icon">⚡</div>
+                <div class="badge-name">Fast Starter</div>
+                <div class="badge-desc">Completed 3 tasks in a week</div>
+              </div>
+              <div class="badge-card locked">
+                <div class="badge-icon">🏆</div>
+                <div class="badge-name">Builder</div>
+                <div class="badge-desc">Ship a project to showcase</div>
+              </div>
+              <div class="badge-card locked">
+                <div class="badge-icon">🌍</div>
+                <div class="badge-name">Impact Maker</div>
+                <div class="badge-desc">Project reaches 100+ users</div>
+              </div>
+              <div class="badge-card locked">
+                <div class="badge-icon">🎤</div>
+                <div class="badge-name">Mentor</div>
+                <div class="badge-desc">Mentor 3 team members</div>
+              </div>
+              <div class="badge-card locked">
+                <div class="badge-icon">🔥</div>
+                <div class="badge-name">Streak</div>
+                <div class="badge-desc">Active 30 days in a row</div>
+              </div>
+              <div class="badge-card locked">
+                <div class="badge-icon">🚀</div>
+                <div class="badge-name">Innovator</div>
+                <div class="badge-desc">500+ reputation points</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVE PROJECTS -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">🚀</span>
+            <div class="card-title">Projects</div>
+            <button class="card-action" onclick="showTab('projects')">View all</button>
+          </div>
+          <div>
+            <div class="project-card">
+              <div class="proj-icon" style="background:var(--p-lt);">🌱</div>
+              <div class="proj-info">
+                <div class="proj-title">CropGuard AI</div>
+                <div class="proj-desc">AI-powered crop disease detection using YOLOv8 and drone imagery for smallholder farmers.</div>
+                <div class="proj-tags">
+                  <span class="proj-tag" style="background:var(--p-lt);color:var(--p);">Agriculture</span>
+                  <span class="proj-tag" style="background:#EEF2FF;color:var(--pur);">ML</span>
+                  <span class="proj-tag" style="background:var(--grn-lt);color:var(--grn);">IoT</span>
+                </div>
+                <div class="proj-footer">
+                  <span class="proj-meta">👥 3 members</span>
+                  <span class="proj-meta">⏱ 40% done</span>
+                  <span class="proj-status ps-active">Active</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card">
+              <div class="proj-icon" style="background:#EEF2FF;">🎓</div>
+              <div class="proj-info">
+                <div class="proj-title">EduAdapt</div>
+                <div class="proj-desc">Adaptive learning platform for neurodiverse students with real-time pacing adjustment.</div>
+                <div class="proj-tags">
+                  <span class="proj-tag" style="background:#EEF2FF;color:var(--pur);">EdTech</span>
+                  <span class="proj-tag" style="background:var(--p-lt);color:var(--p);">React</span>
+                </div>
+                <div class="proj-footer">
+                  <span class="proj-meta">👥 2 members</span>
+                  <span class="proj-meta">⏱ 20% done</span>
+                  <span class="proj-status ps-active">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PEER REVIEWS -->
+        <div class="card">
+          <div class="card-hd">
+            <span style="font-size:16px;">⭐</span>
+            <div class="card-title">Peer reviews</div>
+            <span style="font-size:12px;color:var(--txt-m);">4.8 avg · 3 reviews</span>
+          </div>
+          <div>
+            <div class="review-card">
+              <div class="rc-header">
+                <div class="avatar av-sm" style="background:#7F77DD;">PR</div>
+                <div>
+                  <div class="rc-name">Priya Rajesh</div>
+                  <div class="rc-role">Teammate · CropGuard AI</div>
+                </div>
+                <div class="stars" style="margin-left:auto;">★★★★★</div>
+              </div>
+              <div class="rc-text">Aarav is an exceptional ML engineer. He keeps the team unblocked, writes clean code, and always brings thoughtful technical decisions to the table.</div>
+              <div class="rc-time">Jun 20, 2026</div>
+            </div>
+            <div class="review-card">
+              <div class="rc-header">
+                <div class="avatar av-sm" style="background:var(--grn);">ZM</div>
+                <div>
+                  <div class="rc-name">Zara Mwangi</div>
+                  <div class="rc-role">Teammate · CropGuard AI</div>
+                </div>
+                <div class="stars" style="margin-left:auto;">★★★★<span style="color:var(--bdr-s);">★</span></div>
+              </div>
+              <div class="rc-text">Very collaborative and patient when explaining ML concepts to me. Would definitely want to work with Aarav again on future projects.</div>
+              <div class="rc-time">Jun 22, 2026</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /col-right -->
+    </div><!-- /profile-grid -->
+  </div><!-- /tab-overview -->
+
+  <!-- ════ PROJECTS TAB ════ -->
+  <div id="tab-projects" class="page-body" style="display:none;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--txt);margin-bottom:4px;">Projects</h2>
+        <p style="font-size:13px;color:var(--txt-m);">Problems you've worked on and solutions you've built</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;">
+      <div class="card">
+        <div style="height:5px;background:var(--p);"></div>
+        <div style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="font-size:24px;">🌱</div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--txt);">CropGuard AI</div>
+              <div style="font-size:12px;color:var(--txt-m);">Agriculture · 3 months</div>
+            </div>
+            <span class="proj-status ps-active" style="margin-left:auto;">Active</span>
+          </div>
+          <p style="font-size:13px;color:var(--txt-m);line-height:1.6;margin-bottom:12px;">AI-powered crop disease detection using YOLOv8 and drone imagery. Targeting 30% reduction in yield loss for smallholder farms in sub-Saharan Africa.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="proj-tag" style="background:var(--p-lt);color:var(--p);">Agriculture</span>
+            <span class="proj-tag" style="background:#EEF2FF;color:var(--pur);">Machine Learning</span>
+            <span class="proj-tag" style="background:var(--grn-lt);color:var(--grn);">IoT</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--bdr);">
+            <span style="font-size:12px;color:var(--txt-m);">👥 3 members · 40% done</span>
+            <button class="tb-btn tb-outline" style="font-size:12px;padding:5px 12px;" onclick="location.href='crux-workspace.html'">Open workspace</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="height:5px;background:var(--amb);"></div>
+        <div style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="font-size:24px;">🎓</div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--txt);">EduAdapt</div>
+              <div style="font-size:12px;color:var(--txt-m);">EdTech · 4 months</div>
+            </div>
+            <span class="proj-status ps-active" style="margin-left:auto;">Active</span>
+          </div>
+          <p style="font-size:13px;color:var(--txt-m);line-height:1.6;margin-bottom:12px;">Adaptive learning platform for neurodiverse students — adjusting content pacing, format, and instruction style in real time based on attention and comprehension signals.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="proj-tag" style="background:#EEF2FF;color:var(--pur);">EdTech</span>
+            <span class="proj-tag" style="background:var(--p-lt);color:var(--p);">React</span>
+            <span class="proj-tag" style="background:var(--grn-lt);color:var(--grn);">Inclusion</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--bdr);">
+            <span style="font-size:12px;color:var(--txt-m);">👥 2 members · 20% done</span>
+            <button class="tb-btn tb-outline" style="font-size:12px;padding:5px 12px;">Open workspace</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ REPUTATION TAB ════ -->
+  <div id="tab-reputation" class="page-body" style="display:none;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+
+      <!-- LEVEL PROGRESSION -->
+      <div class="card">
+        <div class="card-hd"><span style="font-size:16px;">🏆</span><div class="card-title">Level progression</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--grn-lt);display:flex;align-items:center;justify-content:center;font-size:18px;">✅</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--grn);">Explorer</div><div style="font-size:12px;color:var(--txt-m);">0 – 250 rep</div></div>
+              <span style="font-size:12px;font-weight:700;color:var(--grn);">Current</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0.5;">🤝</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--txt-m);">Collaborator</div><div style="font-size:12px;color:var(--txt-f);">250 – 750 rep</div></div>
+              <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:var(--p);">126 to go</div></div>
+            </div>
+            <div style="padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--bdr);">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:600;color:var(--txt);">Explorer → Collaborator</span><span style="font-size:12px;font-weight:700;color:var(--p);">49%</span></div>
+              <div style="height:8px;background:var(--bdr);border-radius:4px;"><div style="width:49%;height:8px;background:var(--p);border-radius:4px;"></div></div>
+              <div style="font-size:11px;color:var(--txt-f);margin-top:6px;">124 / 250 points · Complete a project to earn 75 pts</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;opacity:0.35;">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:18px;">⚡</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--txt-m);">Builder</div><div style="font-size:12px;color:var(--txt-f);">750 – 2000 rep</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;opacity:0.25;">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:18px;">💡</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--txt-m);">Innovator</div><div style="font-size:12px;color:var(--txt-f);">2000 – 5000 rep</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;opacity:0.2;">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:18px;">🌍</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--txt-m);">Impact Leader</div><div style="font-size:12px;color:var(--txt-f);">5000+ rep</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POINTS BREAKDOWN -->
+      <div class="card">
+        <div class="card-hd"><span style="font-size:16px;">📊</span><div class="card-title">Points breakdown</div></div>
+        <div class="rep-breakdown">
+          <div class="rep-row">
+            <span class="rep-icon">✅</span>
+            <span class="rep-label">Tasks completed</span>
+            <div class="rep-bar-wrap"><div class="rep-bar"><div class="rep-bar-fill" style="width:60%;"></div></div></div>
+            <span class="rep-points">+45 pts</span>
+          </div>
+          <div class="rep-row">
+            <span class="rep-icon">🔍</span>
+            <span class="rep-label">Problems joined</span>
+            <div class="rep-bar-wrap"><div class="rep-bar"><div class="rep-bar-fill" style="width:40%;"></div></div></div>
+            <span class="rep-points">+35 pts</span>
+          </div>
+          <div class="rep-row">
+            <span class="rep-icon">💬</span>
+            <span class="rep-label">Discussion contributions</span>
+            <div class="rep-bar-wrap"><div class="rep-bar"><div class="rep-bar-fill" style="width:25%;"></div></div></div>
+            <span class="rep-points">+20 pts</span>
+          </div>
+          <div class="rep-row">
+            <span class="rep-icon">⭐</span>
+            <span class="rep-label">Peer reviews received</span>
+            <div class="rep-bar-wrap"><div class="rep-bar"><div class="rep-bar-fill" style="width:18%;"></div></div></div>
+            <span class="rep-points">+15 pts</span>
+          </div>
+          <div class="rep-row">
+            <span class="rep-icon">🤝</span>
+            <span class="rep-label">Profile completed</span>
+            <div class="rep-bar-wrap"><div class="rep-bar"><div class="rep-bar-fill" style="width:11%;"></div></div></div>
+            <span class="rep-points">+9 pts</span>
+          </div>
+          <div class="rep-row" style="background:var(--bg);">
+            <span class="rep-icon">∑</span>
+            <span class="rep-label" style="font-weight:700;">Total</span>
+            <div class="rep-bar-wrap"></div>
+            <span class="rep-points" style="font-size:15px;color:var(--sec);">124 pts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO EARN -->
+    <div class="card">
+      <div class="card-hd"><span style="font-size:16px;">💡</span><div class="card-title">How to earn more reputation</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:16px 18px;">
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr);">
+          <div style="font-size:20px;margin-bottom:8px;">🚀</div>
+          <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px;">Ship a project</div>
+          <div style="font-size:12px;color:var(--txt-m);">Publish to Showcase</div>
+          <div style="font-size:13px;font-weight:700;color:var(--p);margin-top:6px;">+75 pts</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr);">
+          <div style="font-size:20px;margin-bottom:8px;">📝</div>
+          <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px;">Post a problem</div>
+          <div style="font-size:12px;color:var(--txt-m);">Add a real-world problem</div>
+          <div style="font-size:13px;font-weight:700;color:var(--p);margin-top:6px;">+20 pts</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr);">
+          <div style="font-size:20px;margin-bottom:8px;">🎤</div>
+          <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px;">Mentor someone</div>
+          <div style="font-size:12px;color:var(--txt-m);">Accept a mentor role</div>
+          <div style="font-size:13px;font-weight:700;color:var(--p);margin-top:6px;">+30 pts each</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr);">
+          <div style="font-size:20px;margin-bottom:8px;">⭐</div>
+          <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px;">Get reviewed</div>
+          <div style="font-size:12px;color:var(--txt-m);">Peer review from teammate</div>
+          <div style="font-size:13px;font-weight:700;color:var(--p);margin-top:6px;">+5 pts each</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ACTIVITY TAB ════ -->
+  <div id="tab-activity" class="page-body" style="display:none;">
+    <div class="card">
+      <div class="card-hd"><span style="font-size:16px;">⚡</span><div class="card-title">Activity feed</div></div>
+      <div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--grn-lt);">✅</div>
+          <div class="act-content"><div class="act-text">Completed task <span class="act-link">"Set up pgvector embedding pipeline"</span> in <span class="act-link">CropGuard AI</span></div><div class="act-time">Today · 11:30 AM</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--p-lt);">📝</div>
+          <div class="act-content"><div class="act-text">Updated shared note <span class="act-link">"Model Architecture"</span></div><div class="act-time">Today · 9:15 AM</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--pur-lt);">💬</div>
+          <div class="act-content"><div class="act-text">Commented on task <span class="act-link">"Train YOLOv8 model"</span>: "Try reducing LR to 0.001 after epoch 50…"</div><div class="act-time">Today · 11:02 AM</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--amb-lt);">🔍</div>
+          <div class="act-content"><div class="act-text">Joined problem <span class="act-link">"Adaptive learning platform for neurodiverse students"</span></div><div class="act-time">Jun 22</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--acc-lt);">👥</div>
+          <div class="act-content"><div class="act-text">Created team <span class="act-link">EduAdapt</span> and invited Leo Tanaka</div><div class="act-time">Jun 22</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--grn-lt);">⭐</div>
+          <div class="act-content"><div class="act-text">Received a 5-star review from <strong>Priya Rajesh</strong></div><div class="act-time">Jun 20</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--p-lt);">🤝</div>
+          <div class="act-content"><div class="act-text">Connected with <strong>Zara Mwangi</strong></div><div class="act-time">Jun 21</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:#EEF2FF;">🌱</div>
+          <div class="act-content"><div class="act-text">Joined problem <span class="act-link">"AI-powered crop disease detection"</span> — now part of <span class="act-link">CropGuard AI</span></div><div class="act-time">Jun 15</div></div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:var(--amb-lt);">🎉</div>
+          <div class="act-content"><div class="act-text">Joined CRUX and completed profile setup</div><div class="act-time">Mar 12, 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SETTINGS TAB ════ -->
+  <div id="tab-settings" class="page-body" style="display:none;">
+    <div class="settings-grid">
+
+      <!-- SETTINGS NAV -->
+      <div class="settings-nav">
+        <button class="snav-item active" onclick="showSettings(this,'s-profile')"><span style="margin-right:6px;">👤</span> Profile</button>
+        <button class="snav-item" onclick="showSettings(this,'s-skills')"><span style="margin-right:6px;">⚡</span> Skills & Interests</button>
+        <button class="snav-item" onclick="showSettings(this,'s-looking')"><span style="margin-right:6px;">🔍</span> Looking For</button>
+        <button class="snav-item" onclick="showSettings(this,'s-privacy')"><span style="margin-right:6px;">🔒</span> Privacy</button>
+        <button class="snav-item" onclick="showSettings(this,'s-notif')"><span style="margin-right:6px;">🔔</span> Notifications</button>
+        <button class="snav-item" onclick="showSettings(this,'s-account')"><span style="margin-right:6px;">🔑</span> Account</button>
+      </div>
+
+      <!-- SETTINGS PANELS -->
+      <div>
+
+        <!-- PROFILE SETTINGS -->
+        <div id="s-profile" class="settings-panel">
+          <div class="sp-title">Profile Information</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;background:var(--bg);border-radius:10px;border:1px solid var(--bdr);">
+            <div class="avatar av-xl" style="background:var(--p);">AK</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Profile photo</div>
+              <div style="font-size:12px;color:var(--txt-m);margin-bottom:8px;">JPG, PNG or GIF · Max 5MB</div>
+              <div style="display:flex;gap:8px;">
+                <button class="tb-btn tb-outline" style="font-size:12px;padding:5px 12px;">Upload photo</button>
+                <button class="tb-btn" style="font-size:12px;padding:5px 12px;background:var(--red-lt);color:var(--red);border:none;">Remove</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First name</label><input class="form-input" value="Aarav"/></div>
+            <div class="form-group"><label class="form-label">Last name</label><input class="form-input" value="Kumar"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Username</label><input class="form-input" value="aaravkumar"/></div>
+          <div class="form-group"><label class="form-label">Location</label><input class="form-input" value="Mumbai, India"/></div>
+          <div class="form-group">
+            <label class="form-label">Mission statement</label>
+            <textarea class="form-textarea">Using AI and IoT to improve agricultural sustainability in smallholder farming communities across South Asia and Sub-Saharan Africa.</textarea>
+          </div>
+          <div class="form-group"><label class="form-label">Bio</label><textarea class="form-textarea" style="min-height:60px;">BTech CSE student at IIT Bombay. Passionate about ML for social good. Working on AI + IoT solutions for agriculture and healthcare.</textarea></div>
+          <div class="form-group">
+            <label class="form-label">Availability</label>
+            <select class="form-input">
+              <option>Full Time</option>
+              <option selected>Part-time (weekends)</option>
+              <option>Weekdays only</option>
+              <option>Not available</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Links</label>
+            <input class="form-input" value="github.com/aaravkumar" style="margin-bottom:8px;" placeholder="GitHub URL"/>
+            <input class="form-input" value="linkedin.com/in/aaravkumar" style="margin-bottom:8px;" placeholder="LinkedIn URL"/>
+            <input class="form-input" value="aaravkumar.dev" placeholder="Portfolio URL"/>
+          </div>
+          <button class="save-btn">Save changes</button>
+        </div>
+
+        <!-- SKILLS SETTINGS -->
+        <div id="s-skills" class="settings-panel" style="display:none;">
+          <div class="sp-title">Skills & Interests</div>
+          <div class="form-group">
+            <label class="form-label">Your skills</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="skill-chip skill-expert" style="cursor:pointer;">Python ✕</span>
+              <span class="skill-chip skill-expert" style="cursor:pointer;">Machine Learning ✕</span>
+              <span class="skill-chip skill-advanced" style="cursor:pointer;">Computer Vision ✕</span>
+              <span class="skill-chip skill-advanced" style="cursor:pointer;">FastAPI ✕</span>
+              <span class="skill-chip skill-intermediate" style="cursor:pointer;">React ✕</span>
+              <span class="skill-chip skill-beginner" style="cursor:pointer;">Rust ✕</span>
+            </div>
+            <input class="form-input" placeholder="Type a skill and press Enter…"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Interests</label>
+            <div class="interests-wrap">
+              <span class="interest-chip on" onclick="this.classList.toggle('on')">🌱 Agriculture</span>
+              <span class="interest-chip on" onclick="this.classList.toggle('on')">♻️ Sustainability</span>
+              <span class="interest-chip on" onclick="this.classList.toggle('on')">🤖 AI / ML</span>
+              <span class="interest-chip on" onclick="this.classList.toggle('on')">🏥 Healthcare</span>
+              <span class="interest-chip on" onclick="this.classList.toggle('on')">📡 IoT</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">🎓 Education</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">💡 Innovation</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">🌍 Climate</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">💰 Fintech</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">🏙️ Urban Tech</span>
+              <span class="interest-chip" onclick="this.classList.toggle('on')">🔬 Research</span>
+            </div>
+          </div>
+          <button class="save-btn">Save changes</button>
+        </div>
+
+        <!-- LOOKING FOR SETTINGS -->
+        <div id="s-looking" class="settings-panel" style="display:none;">
+          <div class="sp-title">Looking For</div>
+          <div class="form-group">
+            <label class="form-label">What are you looking for on CRUX?</label>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--p);border-radius:9px;background:var(--p-lt);cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--p);width:16px;height:16px;"/>
+                <span style="font-size:13px;font-weight:600;color:var(--txt);">🏆 Hackathon Team</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--p);border-radius:9px;background:var(--p-lt);cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--p);width:16px;height:16px;"/>
+                <span style="font-size:13px;font-weight:600;color:var(--txt);">🚀 Startup Co-Founder</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--p);border-radius:9px;background:var(--p-lt);cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--p);width:16px;height:16px;"/>
+                <span style="font-size:13px;font-weight:600;color:var(--txt);">🔬 Research Collaborator</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--bdr-s);border-radius:9px;cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--p);width:16px;height:16px;"/>
+                <span style="font-size:13px;font-weight:600;color:var(--txt);">🎤 Mentor / Mentee</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--bdr-s);border-radius:9px;cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--p);width:16px;height:16px;"/>
+                <span style="font-size:13px;font-weight:600;color:var(--txt);">🌍 Social Impact Project</span>
+              </label>
+            </div>
+          </div>
+          <button class="save-btn">Save changes</button>
+        </div>
+
+        <!-- PRIVACY SETTINGS -->
+        <div id="s-privacy" class="settings-panel" style="display:none;">
+          <div class="sp-title">Privacy Controls</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <label class="form-label" style="margin-bottom:8px;">Profile visibility</label>
+              <div class="privacy-opts">
+                <button class="privacy-opt sel" onclick="selectPrivacy(this)">🌐 Public</button>
+                <button class="privacy-opt" onclick="selectPrivacy(this)">🤝 Connections</button>
+                <button class="privacy-opt" onclick="selectPrivacy(this)">🔒 Private</button>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Show skills publicly</div><div class="toggle-desc">Let others see your skill levels</div></div>
+              <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Show email address</div><div class="toggle-desc">Display email on your public profile</div></div>
+              <div class="toggle off" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Allow AI matching</div><div class="toggle-desc">Let the AI suggest you to other users</div></div>
+              <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="toggle-label">Show reputation score</div><div class="toggle-desc">Display your reputation level publicly</div></div>
+              <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:20px;"><button class="save-btn">Save privacy settings</button></div>
+        </div>
+
+        <!-- NOTIFICATION SETTINGS -->
+        <div id="s-notif" class="settings-panel" style="display:none;">
+          <div class="sp-title">Notification Preferences</div>
+          <div style="margin-bottom:14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);">In-app notifications</div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">Team invites</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">Join requests</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">New AI matches</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">Task assignments</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">Comment mentions</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div style="margin:20px 0 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--txt-f);">Email notifications</div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">Weekly digest</div><div class="toggle-desc">Summary of activity in your teams</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">New team invite</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-label">AI match alerts</div></div>
+            <div class="toggle off" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></div>
+          </div>
+          <div style="margin-top:20px;"><button class="save-btn">Save preferences</button></div>
+        </div>
+
+        <!-- ACCOUNT SETTINGS -->
+        <div id="s-account" class="settings-panel" style="display:none;">
+          <div class="sp-title">Account & Security</div>
+          <div class="form-group"><label class="form-label">Email address</label><input class="form-input" value="aarav.kumar@iitb.ac.in"/></div>
+          <div class="form-group"><label class="form-label">Current password</label><input class="form-input" type="password" placeholder="Enter current password"/></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">New password</label><input class="form-input" type="password" placeholder="Min 8 characters"/></div>
+            <div class="form-group"><label class="form-label">Confirm password</label><input class="form-input" type="password" placeholder="Repeat new password"/></div>
+          </div>
+          <button class="save-btn" style="margin-bottom:16px;">Update password</button>
+          <div class="danger-zone">
+            <div class="dz-title">⚠ Danger Zone</div>
+            <div class="dz-desc">Deleting your account is permanent. All your data, teams, and contributions will be removed.</div>
+            <button class="dz-btn">Delete account</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ── TAB ROUTING ── */
+const tabs = ['overview','projects','reputation','activity','settings'];
+function showTab(id) {
+  tabs.forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const target = document.getElementById('tab-'+id);
+  if (target) target.style.display = 'block';
+
+  const tab = document.querySelector(`[data-tab="${id}"]`);
+  if (tab) tab.classList.add('active');
+
+  if (id === 'settings') {
+    document.querySelector('.nav-item:last-child').classList.add('active');
+  } else {
+    document.querySelector('.nav-item.active') || document.querySelectorAll('.nav-item')[7]?.classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+
+/* ── SETTINGS SUB-NAV ── */
+const spanels = ['s-profile','s-skills','s-looking','s-privacy','s-notif','s-account'];
+function showSettings(btn, id) {
+  spanels.forEach(p => {
+    const el = document.getElementById(p);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.snav-item').forEach(i => i.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.style.display = 'block';
+  btn.classList.add('active');
+}
+
+/* ── TOGGLE ── */
+function toggleSwitch(el) {
+  el.classList.toggle('on');
+  el.classList.toggle('off');
+}
+
+/* ── PRIVACY SELECT ── */
+function selectPrivacy(btn) {
+  document.querySelectorAll('.privacy-opt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ── INIT ── */
+showTab('overview');
+</script>
+</body>
+</html>

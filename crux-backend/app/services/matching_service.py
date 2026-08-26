@@ -32,7 +32,7 @@ import re
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 from uuid import UUID
 
-from sqlalchemy import delete, func, select, text
+from sqlalchemy import delete, func, inspect as sa_inspect, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -188,7 +188,11 @@ async def upsert_user_embedding(user: User, db: AsyncSession) -> Optional[UserEm
     """(Re)compute and store a user's profile vector. Returns None on failure."""
     try:
         # The caller may pass a partially-loaded User; reload the relationships.
-        if not hasattr(user, "user_skills") or user.user_skills is None:
+        # Ask the instance state whether they are loaded rather than reading the
+        # attribute: touching an unloaded lazy relationship under asyncio raises
+        # MissingGreenlet, and hasattr() only swallows AttributeError, so the
+        # probe itself fails the very case it exists to detect.
+        if "user_skills" in sa_inspect(user).unloaded or user.user_skills is None:
             reloaded = await _load_user_for_embedding(db, user.id)
             if reloaded is not None:
                 user = reloaded

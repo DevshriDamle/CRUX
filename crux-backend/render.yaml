@@ -19,6 +19,12 @@ services:
     name: crux-api
     runtime: docker
     plan: free
+    # Must match the Neon database's region. Every query pays the round trip,
+    # and request handlers here issue dozens of them: measured from a client
+    # 254ms from the database, creating a team took 35s. Same region is ~1ms.
+    # Neon ap-southeast-1 (Singapore) -> Render `singapore`. Render defaults to
+    # Oregon, which would put the API a continent away from the data.
+    region: singapore
     dockerfilePath: ./crux-backend/Dockerfile
     dockerContext: ./crux-backend
     healthCheckPath: /health

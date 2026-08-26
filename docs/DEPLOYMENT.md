@@ -21,7 +21,8 @@ is why the blueprint points at Neon instead.
 
 ### Step 1 — Neon
 
-Create a project at <https://neon.tech> (Postgres 16). Copy the connection
+Create a project at <https://neon.tech> (Postgres 16). **Pick the region you
+will run the API in, not the one nearest you** — see below. Copy the connection
 string; it looks like:
 
 ```
@@ -35,6 +36,41 @@ the URL.
 
 pgvector ships with Neon, but the extension still has to be enabled once. The
 migration does it for you (`CREATE EXTENSION IF NOT EXISTS vector`).
+
+### Region: co-locate the API and the database
+
+Put the Render service and the Neon project in the same region. This is the
+single largest performance lever in the whole deployment, and it is easy to get
+wrong because the instinct is to pick the region nearest *you*.
+
+A request handler here issues dozens of sequential queries, so wall-clock time
+is roughly `queries x round-trip`. Measured against a Neon project 254ms away,
+`POST /teams` took **35 seconds** and returned 201 — a correct response the
+client had already given up on. In-region, that round trip is about 1ms.
+
+`render.yaml` pins `region: singapore` to match a Neon project in
+`ap-southeast-1`, chosen because this deployment's users are in India. If you
+create your database somewhere else, change both:
+
+| Neon region | Render `region:` |
+|-------------|------------------|
+| `us-east-2` (Ohio) | `ohio` |
+| `us-east-1` (Virginia) | `virginia` |
+| `us-west-2` (Oregon) | `oregon` |
+| `eu-central-1` (Frankfurt) | `frankfurt` |
+| `ap-southeast-1` (Singapore) | `singapore` |
+
+Render defaults to Oregon when `region:` is absent, which pairs badly with the
+`us-east-2` default most Neon signups land on.
+
+Pick the region nearest your **users**, then match the database to it. Serving
+users in India from Singapore is roughly 70ms per API call, against 250ms from
+Ohio. Note that Neon and Render name the same place differently — Neon uses AWS
+codes (`ap-southeast-1`), Render uses plain names (`singapore`).
+
+Your own distance from the database only affects tooling you run locally
+(`alembic`, `seed.py`, `smoke_test.py`) — slow, but harmless. It is the *API's*
+distance that users feel.
 
 ### Step 2 — API on Render
 
